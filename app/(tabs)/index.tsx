@@ -1,98 +1,141 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import EmptyListComponent from "@/components/mainListComponent/emptyListComponent";
+import ItemHeaderComponent from "@/components/mainListComponent/itemHeaderComponent";
+import RenderMonthItemComponent from "@/components/mainListComponent/renderMonthItemComponent";
+import moment from "moment";
+import "moment/locale/id";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import BalanceComponent from "@/components/balanceComponent";
+import { useStorageContext } from "@/context/storageContextComponent";
+import { KEY_MY_EXPENSE } from "@/services/constant";
+import { getTotalAmount } from "@/services/getAmount";
+import { getDataCategory } from "@/services/helper/categoryHelper";
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FlatList, ListRenderItemInfo, View } from "react-native";
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+type Item = {
+  id: string;
+  title: string;
+  category_id: string;
+  transactionType: string;
+  amount: string;
+};
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+type CategoryType = {
+  title: string;
+  icon: string;
+};
+
+type CategoryMap = {
+  income: CategoryType[];
+  outcome: CategoryType[];
+};
+
+const Dashboard = () => {
+  const { i18n } = useTranslation();
+  const { getDataStorageContext, triggerData } = useStorageContext();
+
+  const [locale, setLocale] = useState(i18n.language);
+  const [listOfMonths, setListOfMonths] = useState(moment.months());
+  const [dataExpense, setDataExpense] = useState<object | null>(null);
+  const [dataBalance, setDataBalance] = useState<number>(0);
+  const [listCategory, setListCategory] = useState<CategoryMap>({
+    income: [],
+    outcome: [],
+  });
+  const [filteredDataExpense, setFilteredDataExpense] = useState<object>(
+    dataExpense ?? {}
   );
-}
+  const [filterMonth, setFilterMonth] = useState<string>(
+    moment().format("MMMM")
+  );
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+  const filteringDataExpense = () => {
+    const filteredEntries = dataExpense
+      ? Object.entries(dataExpense).filter(([key]) => {
+          return moment(key).format("MMMM") === filterMonth;
+        })
+      : [];
+    const filteredExpense = Object.fromEntries(filteredEntries);
+    setFilteredDataExpense(filteredExpense);
+  };
+
+  useEffect(() => {
+    const fetchDataStorage = async () => {
+      const expense = await getDataStorageContext(KEY_MY_EXPENSE);
+      const sortedExpense = Object.fromEntries(
+        Object.entries(expense).sort(
+          ([a], [b]) => new Date(b).getTime() - new Date(a).getTime()
+        )
+      );
+      setDataExpense(sortedExpense);
+      const { income, outcome } = getTotalAmount(
+        Object.values(sortedExpense).flat() || []
+      );
+      setDataBalance(income - outcome);
+    };
+    fetchDataStorage();
+  }, [triggerData]);
+
+  useEffect(() => {
+    moment.locale(i18n.language);
+    setLocale(i18n.language);
+    setListOfMonths(moment.months());
+    setFilterMonth(moment().month(filterMonth).format("MMMM"));
+  }, [i18n.language]);
+
+  useEffect(() => {
+    if (dataExpense) filteringDataExpense();
+  }, [filterMonth, dataExpense]);
+
+  useEffect(() => {
+    const getAllCategory = async () => {
+      setListCategory(await getDataCategory());
+    };
+    getAllCategory();
+  }, []);
+
+  const renderMonthItem = useCallback(
+    ({ item }: ListRenderItemInfo<[string, Item[]]>) => {
+      const [date, listItem] = item;
+      return (
+        <RenderMonthItemComponent
+          date={date}
+          listItem={listItem}
+          listCategory={listCategory}
+        />
+      );
+    },
+    [listCategory]
+  );
+
+  return (
+    <View className="flex-1 flex justify-center bg-white">
+      <BalanceComponent balance={Intl.NumberFormat("id").format(dataBalance)} />
+      <FlatList
+        key={locale}
+        data={Object.entries(filteredDataExpense)}
+        ListHeaderComponent={
+          <ItemHeaderComponent
+            filterMonth={filterMonth}
+            listOfMonths={listOfMonths}
+            setFilterMonth={setFilterMonth}
+          />
+        }
+        ListEmptyComponent={<EmptyListComponent filterMonth={filterMonth} />}
+        renderItem={renderMonthItem}
+        contentContainerStyle={{
+          marginHorizontal: 20,
+          paddingVertical: 15,
+          flexGrow: 1,
+          justifyContent:
+            Object.keys(filteredDataExpense).length === 0
+              ? "center"
+              : "flex-start",
+        }}
+      />
+    </View>
+  );
+};
+
+export default Dashboard;

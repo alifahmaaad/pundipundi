@@ -1,0 +1,27 @@
+[
+  {
+    "name": "index",
+    "title": "dashboard_tab_title",
+    "icon": "home",
+    "isAddButton": false
+  },
+  {
+    "name": "laporan",
+    "title": "report_tab_title",
+    "icon": "book",
+    "isAddButton": false
+  },
+  { "name": "add", "isAddButton": true },
+  {
+    "name": "pengaturan",
+    "title": "setting_tab_title",
+    "icon": "settings",
+    "isAddButton": false
+  },
+  {
+    "name": "pencarian",
+    "title": "search_tab_title",
+    "icon": "search",
+    "isAddButton": false
+  }
+]

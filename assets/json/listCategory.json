@@ -1,0 +1,20 @@
+{
+  "outcome": [
+    { "title": "food_text", "icon": "pizza-outline" },
+    { "title": "drink_text", "icon": "beer-outline" },
+    { "title": "transportation_text", "icon": "car-outline" },
+    { "title": "shop_text", "icon": "cart-outline" },
+    { "title": "other_text", "icon": "shuffle-outline" },
+    { "title": "health_text", "icon": "medkit-outline" },
+    { "title": "transfer_text", "icon": "card-outline" },
+    { "title": "internet_text", "icon": "globe-outline" },
+    { "title": "wifi_text", "icon": "wifi-outline" },
+    { "title": "gym_text", "icon": "barbell-outline" },
+    { "title": "electricity_text", "icon": "flash-outline" },
+    { "title": "phone_text", "icon": "phone-portrait-outline" }
+  ],
+  "income": [
+    { "title": "transfer_text", "icon": "card-outline" },
+    { "title": "salary_text", "icon": "receipt-outline" }
+  ]
+}
