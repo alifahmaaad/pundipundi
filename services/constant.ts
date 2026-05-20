@@ -1,4 +1,7 @@
+export const BACKGROUND_COLOR = "#f8f9fb";
 export const PRIMARY_COLOR = "#59AC77";
+export const SECONDARY_COLOR = "#6b7280";
+export const ACTIVE_TEXT_COLOR = "#2b936d";
 export const KEY_MY_EXPENSE = "myexpense";
 export const KEY_MY_CATEGORY = "mycategory";
 export const TAB_BAR_ICON_SIZE = 24;

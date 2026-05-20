@@ -1,4 +1,3 @@
-import { PRIMARY_COLOR } from "@/services/constant";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Pressable, View } from "react-native";
@@ -12,8 +11,13 @@ const CustomAddButton = ({ onPress }: customButtonType) => {
       className="justify-center items-center m-0 p-0"
       onPress={onPress}
     >
-      <View className="w-[4rem] h-[4rem] rounded-full items-center justify-center shadow-lg bg-white m-0 p-0 opacity-90">
-        <Ionicons name="add" size={28} color={PRIMARY_COLOR} />
+      <View
+        className="w-[3.5rem] h-[3.5rem] rounded-full bg-primary justify-center items-center"
+        style={{
+          boxShadow: "0 0 10px 5px rgba(43, 147, 109, 0.4)",
+        }}
+      >
+        <Ionicons name="add" size={28} color="white" />
       </View>
     </Pressable>
   );

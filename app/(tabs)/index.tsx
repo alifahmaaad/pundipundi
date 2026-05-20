@@ -2,6 +2,7 @@ import EmptyListComponent from "@/components/mainListComponent/emptyListComponen
 import ItemHeaderComponent from "@/components/mainListComponent/itemHeaderComponent";
 import RenderMonthItemComponent from "@/components/mainListComponent/renderMonthItemComponent";
 import moment from "moment";
+// @ts-ignore
 import "moment/locale/id";
 
 import BalanceComponent from "@/components/balanceComponent";
@@ -44,10 +45,10 @@ const Dashboard = () => {
     outcome: [],
   });
   const [filteredDataExpense, setFilteredDataExpense] = useState<object>(
-    dataExpense ?? {}
+    dataExpense ?? {},
   );
   const [filterMonth, setFilterMonth] = useState<string>(
-    moment().format("MMMM")
+    moment().format("MMMM"),
   );
 
   const filteringDataExpense = () => {
@@ -65,12 +66,12 @@ const Dashboard = () => {
       const expense = await getDataStorageContext(KEY_MY_EXPENSE);
       const sortedExpense = Object.fromEntries(
         Object.entries(expense).sort(
-          ([a], [b]) => new Date(b).getTime() - new Date(a).getTime()
-        )
+          ([a], [b]) => new Date(b).getTime() - new Date(a).getTime(),
+        ),
       );
       setDataExpense(sortedExpense);
       const { income, outcome } = getTotalAmount(
-        Object.values(sortedExpense).flat() || []
+        Object.values(sortedExpense).flat() || [],
       );
       setDataBalance(income - outcome);
     };
@@ -106,11 +107,11 @@ const Dashboard = () => {
         />
       );
     },
-    [listCategory]
+    [listCategory],
   );
 
   return (
-    <View className="flex-1 flex justify-center bg-white">
+    <View className="flex-1 flex justify-center bg-background">
       <BalanceComponent balance={Intl.NumberFormat("id").format(dataBalance)} />
       <FlatList
         key={locale}

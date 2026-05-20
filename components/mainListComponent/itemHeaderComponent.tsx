@@ -1,14 +1,19 @@
-import { PRIMARY_COLOR, TAB_BAR_ICON_SIZE } from "@/services/constant";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import ButtonComponent from "../customComponent/buttonComponent";
 import ModalComponent from "../modalComponent";
 
 type itemHeaderType = {
   filterMonth: string;
-  listOfMonths: Array<string>;
+  listOfMonths: string[];
   setFilterMonth: React.Dispatch<React.SetStateAction<string>>;
 };
 
@@ -25,21 +30,41 @@ const ItemHeaderComponent = ({
     setVisible(false);
   };
 
+  const handleNextMonth = (month: string) => {
+    const nextMonth = listOfMonths.findIndex((m) => m === month) + 1;
+    if (nextMonth < listOfMonths.length) {
+      setFilterMonth(listOfMonths[nextMonth]);
+    }
+  };
+
+  const handlePrevMonth = (month: string) => {
+    const prevMonth = listOfMonths.findIndex((m) => m === month) - 1;
+    if (prevMonth > 0) {
+      setFilterMonth(listOfMonths[prevMonth]);
+    }
+  };
+
   return (
-    <View className="flex" style={{ gap: 20, paddingBottom: 10 }}>
-      <View className="flex flex-row justify-between items-center">
-        <View className="self-center rounded-full shadow-lg py-0 px-10 bg-white">
-          <Text className="font-bold text-xl m-2 text-primary">
-            {filterMonth}
-          </Text>
-        </View>
+    <View className="flex-row justify-between">
+      <View className="flex-1 flex-row justify-between items-center bg-white px-4 py-3 rounded-xl mr-4 border border-gray-200">
+        <TouchableOpacity onPress={() => handlePrevMonth(filterMonth)}>
+          <Ionicons name="chevron-back" size={20} color="#333" />
+        </TouchableOpacity>
+        <Text className="text-base font-semibold text-gray-800">
+          {filterMonth}
+        </Text>
+        <TouchableOpacity onPress={() => handleNextMonth(filterMonth)}>
+          <Ionicons name="chevron-forward" size={20} color="#333" />
+        </TouchableOpacity>
+      </View>
+      <TouchableOpacity className="bg-white p-3 rounded-xl justify-center items-center border border-gray-200">
         <Ionicons
-          color={PRIMARY_COLOR}
-          name="filter"
-          size={TAB_BAR_ICON_SIZE}
+          name="funnel-outline"
+          size={20}
+          color="#333"
           onPress={() => setVisible(true)}
         />
-      </View>
+      </TouchableOpacity>
       <ModalComponent visible={visible} closeModal={() => setVisible(false)}>
         <Text className="font-bold text-lg text-primary">
           {t("select_month")}

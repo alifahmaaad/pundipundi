@@ -2,72 +2,28 @@ import CustomButton from "@/components/customComponent/customAddButton";
 import CustomTabsButton from "@/components/customComponent/customTabsButton";
 
 import { Tabs } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Animated, useWindowDimensions, View } from "react-native";
+import { View } from "react-native";
 
 import { useGlobalModal } from "@/context/modalContextComponent";
+import { SECONDARY_COLOR } from "@/services/constant";
 import tabValue from "../../assets/json/tabValue.json";
 
 export default function TabLayout() {
-  const [focusedIndex, setFocusedIndex] = useState(0);
-  const { width } = useWindowDimensions();
-  const tabRange = tabValue.length;
-
   const { t } = useTranslation();
   const { openModal } = useGlobalModal();
-  const indicatorAnim = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    moveIndicator(focusedIndex);
-  }, [focusedIndex]);
-
-  const moveIndicator = (index: number) => {
-    Animated.timing(indicatorAnim, {
-      toValue: index,
-      useNativeDriver: false,
-    }).start();
-  };
 
   const renderAddButton = useCallback(() => {
     return <CustomButton onPress={openModal} />;
   }, [openModal]);
 
-  const renderTabsButton = useCallback(
-    (props: any) => {
-      return (
-        <CustomTabsButton
-          {...props}
-          setFocusedIndex={setFocusedIndex}
-          focusedIndex={focusedIndex}
-        />
-      );
-    },
-    [focusedIndex]
-  );
+  const renderTabsButton = (props: any) => {
+    return <CustomTabsButton {...props} />;
+  };
 
   return (
     <View style={{ flex: 1 }}>
-      <Animated.View
-        style={{
-          position: "absolute",
-          bottom: 15,
-          left: 0,
-          width: width / tabRange,
-          height: 60,
-          borderRadius: 50,
-          backgroundColor: "white",
-          zIndex: 0,
-          transform: [
-            {
-              translateX: indicatorAnim.interpolate({
-                inputRange: [0, tabRange - 1],
-                outputRange: [0, (width / tabRange) * (tabRange - 1)],
-              }),
-            },
-          ],
-        }}
-      />
       <Tabs
         screenOptions={{
           tabBarItemStyle: {
@@ -81,9 +37,12 @@ export default function TabLayout() {
             borderWidth: 0,
             borderTopWidth: 0,
             shadowColor: "transparent",
-            borderTopColor: "transparent",
-            marginVertical: 15,
-            height: 60,
+            borderTopColor: SECONDARY_COLOR,
+            paddingTop: 10,
+            height: 80,
+            borderTopStartRadius: 25,
+            borderTopEndRadius: 25,
+            boxShadow: "0 0 10px 2px rgba(183, 184, 184, 0.4)",
           },
           tabBarShowLabel: false,
         }}
@@ -112,7 +71,7 @@ export default function TabLayout() {
                   }),
               }}
             />
-          )
+          ),
         )}
       </Tabs>
     </View>

@@ -2,20 +2,23 @@ import MainHeader from "@/components/mainHeader";
 import FormModalComponent from "@/components/modal/formModalComponent";
 import ModalContextComponent from "@/context/modalContextComponent";
 import StorageContextComponent from "@/context/storageContextComponent";
+import { BACKGROUND_COLOR } from "@/services/constant";
 import { Stack } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import "../global.css";
-import { PRIMARY_COLOR } from "../services/constant";
 
 export default function RootLayout() {
   return (
     <StorageContextComponent>
       <ModalContextComponent>
-        <SafeAreaView className="w-full h-full">
+        <SafeAreaView
+          className="w-full h-full"
+          style={{ backgroundColor: BACKGROUND_COLOR }}
+        >
           <MainHeader />
           <Stack
             screenOptions={{
-              contentStyle: { backgroundColor: PRIMARY_COLOR },
+              contentStyle: { backgroundColor: BACKGROUND_COLOR },
             }}
           >
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

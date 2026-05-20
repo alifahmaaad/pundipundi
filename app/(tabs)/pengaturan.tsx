@@ -56,7 +56,7 @@ const Pengaturan = () => {
         if (result) setTriggerData((prev) => !prev);
         Alert.alert(
           t("import_data_text"),
-          t(`${result ? "success" : "failed"}_import_data_text`)
+          t(`${result ? "success" : "failed"}_import_data_text`),
         );
       },
       icon: "download-outline",
@@ -71,7 +71,7 @@ const Pengaturan = () => {
   ];
 
   return (
-    <View className="flex-1 bg-white">
+    <View className="flex-1 bg-background p-5">
       <Text className="text-primary font-bold text-xl self-center py-5">
         {t("setting_page_text")}
       </Text>
@@ -80,7 +80,7 @@ const Pengaturan = () => {
         renderItem={({ item }) => (
           <Pressable
             onPress={item.action}
-            className="flex flex-row p-5 mx-5 shadow-sm rounded-md bg-white items-center gap-5"
+            className="flex flex-row p-5 shadow-sm rounded-md bg-white items-center gap-5"
           >
             <Ionicons
               name={

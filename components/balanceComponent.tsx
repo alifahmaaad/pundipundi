@@ -1,32 +1,46 @@
-import { PRIMARY_COLOR, TAB_BAR_ICON_SIZE } from "@/services/constant";
+import { PRIMARY_COLOR } from "@/services/constant";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 const BalanceComponent = ({ balance }: { balance: string }) => {
   const [showBalance, setShowBalance] = useState<boolean>(false);
   const { t } = useTranslation();
   return (
     <View
-      className="rounded-full flex flex-row justify-between items-center mx-5 my-2"
+      className="rounded-[16px] m-5 mb-1.5"
       style={{
-        backgroundColor: PRIMARY_COLOR,
-        padding: 10,
-        paddingHorizontal: 15,
+        overflow: "hidden",
+        boxShadow: "0 0 5px 3px rgba(43, 147, 109, 0.4)",
       }}
     >
-      <Text className="text-white" style={{ fontSize: 16 }}>
-        {`${t("balance_text")} ${
-          showBalance ? balance : balance.replaceAll(/\d/g, "*")
-        }`}
-      </Text>
-      <Ionicons
-        name={showBalance ? "eye-off-outline" : "eye-outline"}
-        size={TAB_BAR_ICON_SIZE}
-        color="white"
-        onPress={() => setShowBalance(!showBalance)}
-      />
+      <LinearGradient
+        colors={["#74ceaf", PRIMARY_COLOR]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        className="p-7"
+      >
+        <View className="flex-row justify-between items-center">
+          <View>
+            <Text className="text-white text-sm opacity-90">
+              {t("balance_text")}
+            </Text>
+            <Text className="text-white text-3xl font-bold">
+              Rp. {showBalance ? balance : balance.replaceAll(/\d/g, "*")}
+            </Text>
+          </View>
+          <TouchableOpacity className="items-center">
+            <Ionicons
+              name={showBalance ? "eye" : "eye-off"}
+              size={20}
+              color="white"
+              onPress={() => setShowBalance(!showBalance)}
+            />
+          </TouchableOpacity>
+        </View>
+      </LinearGradient>
     </View>
   );
 };

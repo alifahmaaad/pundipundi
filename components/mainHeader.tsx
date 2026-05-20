@@ -10,7 +10,7 @@ import Animated, { useSharedValue, withSpring } from "react-native-reanimated";
 const MainHeader = () => {
   const { colorScheme } = useColorScheme();
   const translateXLanguage = useSharedValue(
-    getLocales()?.[0]?.languageCode === "id" ? 0 : 32
+    getLocales()?.[0]?.languageCode === "id" ? 0 : 32,
   );
 
   const changeLanguage = async () => {
@@ -24,7 +24,6 @@ const MainHeader = () => {
       className={`w-full flex flex-row items-center justify-between ${
         colorScheme === "dark" ? "dark" : ""
       }`}
-      style={{ backgroundColor: "white" }}
     >
       <View className="m-4 flex flex-row items-center justify-center gap-[0.25rem]">
         <Ionicons name="wallet" color={PRIMARY_COLOR} size={32} />

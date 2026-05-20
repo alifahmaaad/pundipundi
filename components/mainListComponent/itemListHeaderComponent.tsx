@@ -16,7 +16,7 @@ const ItemListHeaderComponent = ({
   listItem,
 }: {
   date: string;
-  listItem: Array<Item>;
+  listItem: Item[];
 }) => {
   const { t } = useTranslation();
   const momentDate = moment(date);
@@ -25,12 +25,12 @@ const ItemListHeaderComponent = ({
   const amount = income - outcome;
   return (
     <View className="flex-1 flex-row justify-between items-center">
-      <Text className="text-primary font-semibold text-lg italic">
+      <Text className="text-sm font-semibold text-[#6b7280] my-5">
         {isToday ? t("today_text") : momentDate.format("dddd, D MMMM YYYY")}
       </Text>
       <Text
-        className={`font-semibold text-md ${
-          amount <= 0 ? "text-red-500" : "text-primary"
+        className={`font-semibold text-sm ${
+          amount <= 0 ? "text-red-600" : "text-primary"
         }`}
       >
         Rp.

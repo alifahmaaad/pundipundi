@@ -36,10 +36,10 @@ const Pencarian = () => {
   const { t } = useTranslation();
   const { triggerData, getDataStorageContext } = useStorageContext();
   const [searchResult, setSearchResult] = useState<(Item & { date: string })[]>(
-    []
+    [],
   );
   const [dataExpense, setDataExpense] = useState<(Item & { date: string })[]>(
-    []
+    [],
   );
   const [searchValue, setSearchValue] = useState<string>("");
   const [listCategory, setListCategory] = useState<CategoryMap>({
@@ -59,14 +59,14 @@ const Pencarian = () => {
               .format("dddd, D MMMM YYYY")
               .toLowerCase()
               .includes(searchValue.toLowerCase()) ||
-            t(item.category_id).toLowerCase().includes(searchValue)
-        )
+            t(item.category_id).toLowerCase().includes(searchValue),
+        ),
       );
   };
 
   const flattenExpense = (expense: Record<string, Item[]>) => {
     return Object.entries(expense).flatMap(([date, items]) =>
-      items.map((item: Item) => ({ ...item, date }))
+      items.map((item: Item) => ({ ...item, date })),
     );
   };
 
@@ -75,7 +75,7 @@ const Pencarian = () => {
       const expense = await getDataStorageContext(KEY_MY_EXPENSE);
       const arrayExpense = flattenExpense(expense as Record<string, Item[]>);
       const sortedExpense = Array.from(arrayExpense).sort(
-        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
       );
       setDataExpense(sortedExpense);
     };
@@ -103,11 +103,12 @@ const Pencarian = () => {
         />
       );
     },
-    [listCategory]
+    [listCategory],
   );
 
   return (
-    <View className="flex-1 bg-white px-5">
+    // check index list item
+    <View className="flex-1 bg-background p-5">
       <Text className="text-primary font-bold text-xl self-center py-5">
         {t("search_page_text")}
       </Text>
@@ -118,7 +119,7 @@ const Pencarian = () => {
         onChangeText={(val) => setSearchValue(val)}
         value={searchValue}
       />
-      <View className="flex-1">
+      <View className="flex-1 pt-5">
         <FlatList
           data={searchResult}
           renderItem={renderItem}

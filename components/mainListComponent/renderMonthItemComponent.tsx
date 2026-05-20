@@ -23,7 +23,7 @@ type categoryMap = {
 
 type renderMonthItemType = {
   date: string;
-  listItem: Array<Item>;
+  listItem: Item[];
   listCategory: categoryMap;
 };
 const RenderMonthItemComponent = ({
@@ -41,7 +41,7 @@ const RenderMonthItemComponent = ({
         />
       );
     },
-    [listCategory]
+    [listCategory],
   );
 
   return (
@@ -51,7 +51,7 @@ const RenderMonthItemComponent = ({
       ListHeaderComponent={
         <ItemListHeaderComponent date={date} listItem={listItem} />
       }
-      style={{ gap: 12 }}
+      style={{ gap: 2 }}
       scrollEnabled={false}
     />
   );

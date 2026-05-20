@@ -8,6 +8,7 @@ import {
 import { getTotalAmount } from "@/services/getAmount";
 import { getDataCategory } from "@/services/helper/categoryHelper";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import moment from "moment";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -68,7 +69,7 @@ const Laporan = () => {
     outcome: 0,
   });
   const [dataExpense, setDataExpense] = useState<(Item & { date: string })[]>(
-    []
+    [],
   );
   const [filteredDataExpense, setFilteredDataExpense] = useState<
     (Item & { date: string })[]
@@ -112,29 +113,29 @@ const Laporan = () => {
           return (
             time >=
               toStartOfDay(
-                new Date(rangeDate.startDate?.toString() || "")
+                new Date(rangeDate.startDate?.toString() || ""),
               ).getTime() &&
             time <=
               toStartOfDay(
-                new Date(rangeDate.endDate?.toString() || "")
+                new Date(rangeDate.endDate?.toString() || ""),
               ).getTime()
           );
-        }
+        },
       );
 
       setAmount(getTotalAmount(filteredData));
       setFilteredDataExpense(
         filteredData.filter(
           ({ transactionType }) =>
-            transactionType === (isIncome ? "income" : "outcome")
-        )
+            transactionType === (isIncome ? "income" : "outcome"),
+        ),
       );
     }
   };
 
   const flattenExpense = (expense: Record<string, Item[]>) => {
     return Object.entries(expense).flatMap(([date, items]) =>
-      items.map((item: Item) => ({ ...item, date }))
+      items.map((item: Item) => ({ ...item, date })),
     );
   };
 
@@ -143,8 +144,8 @@ const Laporan = () => {
     const category = await getDataCategory();
     const categoryList = new Set(
       category[isIncome ? "income" : "outcome"].map((item: CategoryType) =>
-        t(item.title)
-      )
+        t(item.title),
+      ),
     );
     const mapExpense = filteredDataExpense.map((item) => {
       sumAmount += Number(item.amount);
@@ -164,7 +165,7 @@ const Laporan = () => {
         }
         return prev;
       },
-      {}
+      {},
     );
 
     setChartData({
@@ -178,7 +179,7 @@ const Laporan = () => {
       const expense = await getDataStorageContext(KEY_MY_EXPENSE);
       const arrayExpense = flattenExpense(expense as Record<string, Item[]>);
       const sortedExpense = Array.from(arrayExpense).sort(
-        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+        (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
       );
       setDataExpense(sortedExpense);
     };
@@ -199,10 +200,10 @@ const Laporan = () => {
   }, [i18n.language]);
 
   return (
-    <View className="flex-1 bg-white px-5 gap-1">
-      <Text className="text-primary font-bold text-xl self-center py-5">
+    <View className="flex-1 bg-background p-5 gap-1">
+      {/* <Text className="text-primary font-bold text-xl self-center py-5">
         {t("report_page_text")}
-      </Text>
+      </Text> */}
       <View className="flex flex-row items-center justify-between">
         <Text className="text-secondary font-semibold">
           {getRangeStringText()}
@@ -248,17 +249,30 @@ const Laporan = () => {
           {t("outcome_text")}
         </Text>
       </Pressable>
-      <View className="flex gap-2">
-        <Text className="text-sm shadow-lg bg-white rounded-full p-2 px-5 text-secondary">
-          {t("range_date_amount_income_text")}
-          {" Rp."}
-          {Intl.NumberFormat("id").format(amount.income)}
-        </Text>
-        <Text className="text-sm shadow-lg bg-white rounded-full p-2 px-5 text-secondary">
-          {t("range_date_amount_outcome_text")}
-          {" Rp."}
-          {Intl.NumberFormat("id").format(amount.outcome)}
-        </Text>
+      <View
+        className="rounded-[16px]"
+        style={{
+          overflow: "hidden",
+          boxShadow: "0 0 5px 3px rgba(43, 147, 109, 0.4)",
+        }}
+      >
+        <LinearGradient
+          colors={["#74ceaf", PRIMARY_COLOR]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          className="p-7"
+        >
+          <Text className="text-md p-2 px-5 text-white font-semibold">
+            {t("range_date_amount_income_text")}
+            {" Rp."}
+            {Intl.NumberFormat("id").format(amount.income)}
+          </Text>
+          <Text className="text-md p-2 px-5 text-white font-semibold">
+            {t("range_date_amount_outcome_text")}
+            {" Rp."}
+            {Intl.NumberFormat("id").format(amount.outcome)}
+          </Text>
+        </LinearGradient>
       </View>
       <View className={`${isDateOpen ? "" : "hidden"} m-5`}>
         <DateTimePicker
@@ -353,7 +367,7 @@ const Laporan = () => {
                   previous[current.category_id] = Number(current.amount);
                 }
                 return previous;
-              }, {} as any)
+              }, {} as any),
             ).map(([key, value]) => (
               <View key={key + value} className="flex flex-row justify-between">
                 <Text className="text-secondary">{t(key)}</Text>
